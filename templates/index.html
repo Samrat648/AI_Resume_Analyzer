@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AI Resume Analyzer</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📄 AI Resume Analyzer</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+<label>Upload Resume</label>
+
+<input
+type="file"
+name="resume"
+accept=".pdf,.docx"
+required>
+
+<br><br>
+
+<button>
+
+Analyze Resume
+
+</button>
+
+</form>
+
+{% if result %}
+
+<h2>Analysis Result</h2>
+
+<textarea rows="20">{{ result }}</textarea>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
